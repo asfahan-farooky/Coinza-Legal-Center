@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!assets/|coinza-logo\\.jpg|favicon\\.svg|_redirects).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #0F2A22;
+  background-color: #F0FAF6;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(60rem 36rem at -8% -4%, rgba(13, 92, 70, 0.11), transparent 60%),
+    radial-gradient(48rem 32rem at 108% 6%, rgba(212, 175, 55, 0.12), transparent 58%),
+    radial-gradient(50rem 40rem at 50% 100%, rgba(13, 92, 70, 0.06), transparent 65%),
+    linear-gradient(180deg, #F0FAF6 0%, #F4F8FB 50%, #F8FAFC 100%);
+  background-attachment: fixed;
+}
+
+/* Emerald-to-midnight hero glass card */
+.coinza-hero {
+  background:
+    radial-gradient(34rem 18rem at 88% 12%, rgba(212, 175, 55, 0.2), transparent 62%),
+    radial-gradient(28rem 16rem at 10% 100%, rgba(16, 185, 129, 0.18), transparent 60%),
+    linear-gradient(135deg, #0D5C46 0%, #0B4938 52%, #072E25 100%);
+  border: 1px solid rgba(212, 175, 55, 0.58);
+  box-shadow:
+    0 20px 45px -20px rgba(7, 46, 37, 0.48),
+    inset 0 1px 0 rgba(247, 225, 153, 0.28);
+}
+
+/* Subtle glass frosted card */
+.coinza-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(13, 92, 70, 0.12);
+  box-shadow:
+    0 1px 2px rgba(7, 46, 37, 0.04),
+    0 12px 28px -18px rgba(7, 46, 37, 0.18);
+}
+
+.coinza-card-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.coinza-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow:
+    0 4px 10px rgba(7, 46, 37, 0.06),
+    0 20px 38px -18px rgba(7, 46, 37, 0.24);
+}
+
+/* Embossed gold coin badge */
+.coinza-coin {
+  background: radial-gradient(circle at 30% 28%, #FCEBA8 0%, #E7C34E 38%, #D4AF37 68%, #9A7616 100%);
+  border: 1.5px solid rgba(255, 246, 204, 0.75);
+  box-shadow:
+    0 6px 18px -6px rgba(212, 175, 55, 0.65),
+    inset 0 2px 3px rgba(255, 252, 232, 0.75),
+    inset 0 -3px 5px rgba(108, 76, 8, 0.45);
+}
+
+/* Subtle emerald inline code badge */
+.coinza-code {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84em;
+  font-weight: 500;
+  color: #0B4938;
+  background-color: rgba(13, 92, 70, 0.07);
+  border: 1px solid rgba(13, 92, 70, 0.14);
+  border-radius: 0.375rem;
+  padding: 0.08rem 0.38rem;
+  word-break: break-word;
+}
+
+/* Offset for anchor links under sticky navbar */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .coinza-card {
+    background: #FFFFFF !important;
+    border-color: #D1D5DB !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
