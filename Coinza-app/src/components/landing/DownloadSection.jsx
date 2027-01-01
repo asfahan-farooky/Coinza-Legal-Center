@@ -16,7 +16,7 @@ export function DownloadSection() {
   const [detectedSize, setDetectedSize] = useState(null)
 
   useEffect(() => {
-    if (APP_CONFIG.fileSize) return
+    if (APP_CONFIG.fileSize || /^https?:\/\//i.test(APK_DOWNLOAD_URL)) return
 
     let cancelled = false
     fetch(APK_DOWNLOAD_URL, { method: 'HEAD', cache: 'no-store' })

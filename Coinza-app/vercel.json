@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!assets/|coinza-logo\\.jpg|coinza\\.apk|.*\\.apk|screenshots/|favicon\\.svg|_redirects).*)",
+      "source": "/((?!assets/|coinza-logo\\.jpg|screenshots/|_redirects).*)",
       "destination": "/index.html"
     }
   ]

@@ -1,12 +1,11 @@
 /**
  * COINZA APK & App Configuration
  *
- * APK source copied from:
- * build/app/outputs/flutter-apk/app-release.apk (77,942,846 bytes = 74.3 MB)
- * App version from pubspec.yaml: 1.0.0+1
+ * Download hosted via GitHub Releases (v1.0.0)
  */
 
-export const APK_DOWNLOAD_URL = '/coinza.apk'
+export const APK_DOWNLOAD_URL =
+  'https://github.com/asfahan-farooky/Coinza-Legal-Center/releases/download/v1.0.0/app-release.apk'
 
 export const APP_CONFIG = {
   appName: 'COINZA',

@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { AlertCircle, Download, Loader2 } from 'lucide-react'
 import { APK_DOWNLOAD_URL, APP_CONFIG } from '../config/appConfig'
 
+const isExternalUrl = /^https?:\/\//i.test(APK_DOWNLOAD_URL)
+
 export function ApkDownloadButton({
   label = 'Download COINZA APK',
   size = 'lg',
@@ -19,7 +21,12 @@ export function ApkDownloadButton({
 
   const variantClasses = variant === 'gold' ? 'coinza-btn-gold' : 'coinza-btn-emerald'
 
-  const handleDownload = async () => {
+  const triggerStartedNotice = () => {
+    setStatus('started')
+    setTimeout(() => setStatus('idle'), 4000)
+  }
+
+  const handleLocalDownload = async () => {
     if (status === 'checking') return
     setStatus('checking')
 
@@ -41,33 +48,47 @@ export function ApkDownloadButton({
       link.click()
       document.body.removeChild(link)
 
-      setStatus('started')
-      setTimeout(() => setStatus('idle'), 4000)
+      triggerStartedNotice()
     } catch {
       setStatus('unavailable')
     }
   }
 
+  const buttonClasses = `${variantClasses} inline-flex w-full items-center justify-center font-bold tracking-tight sm:w-auto disabled:opacity-80 ${sizeClasses[size] || sizeClasses.lg}`
+
   return (
     <div className={className}>
-      <button
-        type="button"
-        onClick={handleDownload}
-        disabled={status === 'checking'}
-        className={`${variantClasses} inline-flex w-full items-center justify-center font-bold tracking-tight sm:w-auto disabled:opacity-80 ${sizeClasses[size] || sizeClasses.lg}`}
-      >
-        {status === 'checking' ? (
-          <>
-            <Loader2 className="h-5 w-5 shrink-0 animate-spin" />
-            <span>Checking APK…</span>
-          </>
-        ) : (
-          <>
-            <Download className="h-5 w-5 shrink-0" />
-            <span>{label}</span>
-          </>
-        )}
-      </button>
+      {isExternalUrl ? (
+        <a
+          href={APK_DOWNLOAD_URL}
+          download
+          rel="noopener noreferrer"
+          onClick={triggerStartedNotice}
+          className={buttonClasses}
+        >
+          <Download className="h-5 w-5 shrink-0" />
+          <span>{label}</span>
+        </a>
+      ) : (
+        <button
+          type="button"
+          onClick={handleLocalDownload}
+          disabled={status === 'checking'}
+          className={buttonClasses}
+        >
+          {status === 'checking' ? (
+            <>
+              <Loader2 className="h-5 w-5 shrink-0 animate-spin" />
+              <span>Checking APK…</span>
+            </>
+          ) : (
+            <>
+              <Download className="h-5 w-5 shrink-0" />
+              <span>{label}</span>
+            </>
+          )}
+        </button>
+      )}
 
       {showStatusBelow && status === 'started' && (
         <p
@@ -75,7 +96,7 @@ export function ApkDownloadButton({
             variant === 'gold' ? 'text-[#F7E199]' : 'text-[#0D5C46]'
           }`}
         >
-          Download request sent to your browser. Check your Downloads folder.
+          Download started in your browser. Check your Downloads folder.
         </p>
       )}
 
