@@ -45,13 +45,13 @@ export function FaqSection() {
     <section id="faq" className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <div className="mx-auto max-w-4xl">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center rounded-full border border-purple-400/35 bg-purple-500/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-purple-200">
+          <span className="inline-flex items-center rounded-full border border-[#0D5C46]/20 bg-[#0D5C46]/[0.07] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0D5C46]">
             FAQ
           </span>
-          <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Frequently Asked <span className="coinza-text-gold">Questions</span>
+          <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-[#072E25] sm:text-4xl">
+            Frequently Asked <span className="coinza-text-emerald">Questions</span>
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[#1F3A31]/80 sm:text-base">
             Quick answers about downloading, installing, and using COINZA on Android.
           </p>
         </div>
@@ -59,34 +59,59 @@ export function FaqSection() {
         <div className="mt-10 space-y-3">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index
+            const panelId = `faq-panel-${index}`
+            const triggerId = `faq-trigger-${index}`
+
             return (
               <div
                 key={faq.question}
-                className={`coinza-surface overflow-hidden rounded-2xl transition-colors ${
-                  isOpen ? 'border-[#F5C443]/40' : ''
+                className={`coinza-surface overflow-hidden rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isOpen
+                    ? 'border-[#D4AF37]/60 shadow-[0_16px_36px_-18px_rgba(7,46,37,0.28)]'
+                    : 'hover:border-[#D4AF37]/35'
                 }`}
               >
                 <button
+                  id={triggerId}
                   type="button"
                   onClick={() => toggle(index)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
+                  aria-controls={panelId}
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-200 hover:bg-white/35 sm:px-6 sm:py-5"
                 >
-                  <span className="text-sm font-bold text-white sm:text-base">
+                  <span className="text-sm font-bold text-[#072E25] sm:text-base">
                     {faq.question}
                   </span>
-                  <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-[#F5C443] transition-transform duration-200 ${
-                      isOpen ? 'rotate-180' : ''
+                  <span
+                    className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isOpen
+                        ? 'bg-[#0D5C46] text-[#F7E199] rotate-180'
+                        : 'bg-[#0D5C46]/[0.08] text-[#0D5C46]'
                     }`}
-                  />
+                  >
+                    <ChevronDown className="h-4 w-4" />
+                  </span>
                 </button>
 
-                {isOpen && (
-                  <div className="border-t border-white/[0.07] px-5 pb-5 pt-3.5 text-sm leading-relaxed text-slate-300 sm:px-6">
-                    {faq.answer}
+                {/* Smooth CSS Grid height + opacity collapse/expand */}
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={triggerId}
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div
+                      className={`border-t border-[#0D5C46]/10 px-5 pb-5 pt-3.5 text-sm leading-relaxed text-[#1F3A31]/85 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6 ${
+                        isOpen ? 'translate-y-0' : '-translate-y-1.5'
+                      }`}
+                    >
+                      {faq.answer}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             )
           })}

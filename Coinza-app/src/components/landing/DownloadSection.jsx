@@ -54,11 +54,11 @@ export function DownloadSection() {
         <div className="coinza-hero relative overflow-hidden rounded-3xl px-6 py-10 text-center sm:px-12 sm:py-14">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#F5C443]/15 blur-3xl"
+            className="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full border border-[#D4AF37]/20"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-purple-600/20 blur-3xl"
+            className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl"
           />
 
           <div className="relative flex flex-col items-center">
@@ -68,13 +68,13 @@ export function DownloadSection() {
               Ready to Experience <span className="coinza-text-gold">{APP_CONFIG.appName}</span>?
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-emerald-50/85 sm:text-base">
               Download the {APP_CONFIG.appName} Android application and explore exciting gaming
               and reward opportunities.
             </p>
 
             <div className="mt-8 w-full max-w-xs sm:w-auto sm:max-w-none">
-              <ApkDownloadButton label="DOWNLOAD APK" size="lg" />
+              <ApkDownloadButton label="DOWNLOAD APK" size="lg" variant="gold" />
             </div>
 
             <div className="mt-10 grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
@@ -83,10 +83,10 @@ export function DownloadSection() {
                 return (
                   <div
                     key={item.label}
-                    className="rounded-2xl border border-white/10 bg-black/20 px-4 py-3.5 text-center backdrop-blur-sm"
+                    className="rounded-2xl border border-[#D4AF37]/30 bg-black/20 px-4 py-3.5 text-center backdrop-blur-sm"
                   >
-                    <Icon className="mx-auto h-4 w-4 text-[#F5C443]" />
-                    <p className="mt-2 text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                    <Icon className="mx-auto h-4 w-4 text-[#F7E199]" />
+                    <p className="mt-2 text-[11px] font-medium uppercase tracking-wider text-emerald-100/70">
                       {item.label}
                     </p>
                     <p className="mt-0.5 text-sm font-bold text-white">{item.value}</p>

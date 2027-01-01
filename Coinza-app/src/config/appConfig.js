@@ -27,6 +27,12 @@ export const APP_SCREENSHOTS = [
     alt: 'COINZA home screen showing coin balance vault, Scratch & Win, and Spin & Win',
   },
   {
+    src: '/screenshots/cash-wallet.jpg',
+    title: 'Cash Wallet',
+    alt: 'COINZA Cash Wallet screen showing available balance and coin-to-cash conversion options',
+    priority: true,
+  },
+  {
     src: '/screenshots/spin-and-win.jpg',
     title: 'Spin & Win',
     alt: 'COINZA Spin & Win wheel game screen with 5 daily spins',
@@ -45,10 +51,5 @@ export const APP_SCREENSHOTS = [
     src: '/screenshots/bubble-shooter.jpg',
     title: 'Bubble Shooter',
     alt: 'COINZA Bubble Shooter arcade game screen',
-  },
-  {
-    src: '/screenshots/refer-and-earn.jpg',
-    title: 'Refer & Earn',
-    alt: 'COINZA Refer & Earn invite friends screen',
   },
 ]

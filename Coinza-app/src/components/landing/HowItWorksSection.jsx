@@ -32,13 +32,13 @@ export function HowItWorksSection() {
     >
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center rounded-full border border-[#F5C443]/30 bg-[#F5C443]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#FFE799]">
+          <span className="inline-flex items-center rounded-full border border-[#D4AF37]/45 bg-[#FDF9EC] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#9A7616]">
             How It Works
           </span>
-          <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Start Earning in <span className="text-[#A3E635]">3 Simple Steps</span>
+          <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-[#072E25] sm:text-4xl">
+            Start Earning in <span className="coinza-text-emerald">3 Simple Steps</span>
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[#1F3A31]/80 sm:text-base">
             Getting started with COINZA takes only a few minutes on any supported Android phone.
           </p>
         </div>
@@ -52,23 +52,23 @@ export function HowItWorksSection() {
                 className="coinza-surface relative flex flex-col rounded-2xl p-6 sm:p-7"
               >
                 <div className="flex items-center justify-between">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#F5C443]/40 bg-gradient-to-br from-[#F5C443]/20 to-purple-500/20 text-[#FFE799]">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#D4AF37]/45 bg-gradient-to-br from-[#0D5C46] to-[#072E25] text-[#F7E199] shadow-sm">
                     <Icon className="h-6 w-6" />
                   </div>
-                  <span className="text-3xl font-black tracking-tight text-white/15">
+                  <span className="text-3xl font-black tracking-tight text-[#0D5C46]/15">
                     {step.number}
                   </span>
                 </div>
 
-                <h3 className="mt-5 text-lg font-bold text-white">{step.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-300/90">
+                <h3 className="mt-5 text-lg font-bold text-[#072E25]">{step.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#1F3A31]/80">
                   {step.description}
                 </p>
 
                 {index < steps.length - 1 && (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -right-3 top-1/2 hidden h-0.5 w-6 -translate-y-1/2 bg-gradient-to-r from-[#F5C443]/50 to-transparent md:block"
+                    className="pointer-events-none absolute -right-3 top-1/2 hidden h-0.5 w-6 -translate-y-1/2 bg-gradient-to-r from-[#D4AF37]/70 to-transparent md:block"
                   />
                 )}
               </div>

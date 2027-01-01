@@ -5,6 +5,7 @@ import { APK_DOWNLOAD_URL, APP_CONFIG } from '../config/appConfig'
 export function ApkDownloadButton({
   label = 'Download COINZA APK',
   size = 'lg',
+  variant = 'emerald', // 'emerald' | 'gold'
   className = '',
   showStatusBelow = true,
 }) {
@@ -15,6 +16,8 @@ export function ApkDownloadButton({
     md: 'px-5 py-2.5 text-sm rounded-xl gap-2',
     lg: 'px-7 py-3.5 text-base rounded-2xl gap-2.5',
   }
+
+  const variantClasses = variant === 'gold' ? 'coinza-btn-gold' : 'coinza-btn-emerald'
 
   const handleDownload = async () => {
     if (status === 'checking') return
@@ -51,7 +54,7 @@ export function ApkDownloadButton({
         type="button"
         onClick={handleDownload}
         disabled={status === 'checking'}
-        className={`coinza-btn-gold inline-flex w-full items-center justify-center font-bold tracking-tight sm:w-auto disabled:opacity-80 ${sizeClasses[size] || sizeClasses.lg}`}
+        className={`${variantClasses} inline-flex w-full items-center justify-center font-bold tracking-tight sm:w-auto disabled:opacity-80 ${sizeClasses[size] || sizeClasses.lg}`}
       >
         {status === 'checking' ? (
           <>
@@ -67,7 +70,11 @@ export function ApkDownloadButton({
       </button>
 
       {showStatusBelow && status === 'started' && (
-        <p className="mt-2.5 text-xs font-medium text-[#A3E635]">
+        <p
+          className={`mt-2.5 text-xs font-semibold ${
+            variant === 'gold' ? 'text-[#F7E199]' : 'text-[#0D5C46]'
+          }`}
+        >
           Download request sent to your browser. Check your Downloads folder.
         </p>
       )}
@@ -75,9 +82,13 @@ export function ApkDownloadButton({
       {showStatusBelow && status === 'unavailable' && (
         <div
           role="alert"
-          className="mt-3 inline-flex max-w-md items-start gap-2 rounded-xl border border-[#F5C443]/35 bg-[#F5C443]/10 px-3.5 py-2.5 text-left text-xs leading-relaxed text-[#FFE799]"
+          className={`mt-3 inline-flex max-w-md items-start gap-2 rounded-xl border px-3.5 py-2.5 text-left text-xs leading-relaxed ${
+            variant === 'gold'
+              ? 'border-[#D4AF37]/45 bg-black/25 text-[#F7E199]'
+              : 'border-[#D4AF37]/50 bg-[#FDF9EC] text-[#072E25]'
+          }`}
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F5C443]" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]" />
           <span>
             The APK file is not uploaded at <code className="coinza-code">{APK_DOWNLOAD_URL}</code>{' '}
             yet. Please check back shortly.

@@ -21,106 +21,111 @@ export function Footer() {
   }
 
   return (
-    <footer className="mt-20 border-t border-white/[0.08] bg-[#100E1F]/90 backdrop-blur-md">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="mt-16 px-4 pb-6 sm:mt-20 sm:px-6 lg:px-8">
+      <div className="coinza-surface mx-auto max-w-6xl rounded-3xl px-5 py-7 sm:px-8 sm:py-10">
+        <div className="grid gap-7 md:grid-cols-[1.45fr_1fr_1fr] md:gap-10">
           {/* Brand */}
-          <div>
+          <div className="text-center md:text-left">
             <Link to="/" className="inline-flex items-center gap-2.5">
               <CoinBadge size="sm" />
-              <span className="text-lg font-extrabold tracking-wide text-white">
+              <span className="text-lg font-extrabold tracking-wide text-[#072E25]">
                 {APP_CONFIG.appName}
               </span>
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+            <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-[#1F3A31]/75 md:mx-0">
               {APP_CONFIG.tagline}
             </p>
           </div>
 
-          {/* Navigation */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#F5C443]">
-              Explore
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goToSection('home')}
-                  className="text-slate-300 transition hover:text-[#FFE799]"
-                >
-                  Home
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goToSection('features')}
-                  className="text-slate-300 transition hover:text-[#FFE799]"
-                >
-                  Features
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => goToSection('faq')}
-                  className="text-slate-300 transition hover:text-[#FFE799]"
-                >
-                  FAQ
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Legal & Contact */}
-          <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#F5C443]">
-              Legal &amp; Support
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <Link
-                  to="/privacy-policy"
-                  className="text-slate-300 transition hover:text-[#FFE799]"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/terms"
-                  className="text-slate-300 transition hover:text-[#FFE799]"
-                >
-                  Terms &amp; Conditions
-                </Link>
-              </li>
-              {APP_CONFIG.supportEmail && (
+          {/* 2-column compact link grid on mobile, separate columns on desktop */}
+          <div className="grid grid-cols-2 gap-6 border-t border-[#0D5C46]/10 pt-6 md:contents md:border-0 md:pt-0">
+            {/* Navigation */}
+            <div>
+              <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#0D5C46]">
+                Explore
+              </h3>
+              <ul className="mt-3 space-y-2.5 text-sm">
                 <li>
-                  <a
-                    href={`mailto:${APP_CONFIG.supportEmail}`}
-                    className="inline-flex items-center gap-2 font-medium text-[#A3E635] transition hover:text-[#D9F99D]"
+                  <button
+                    type="button"
+                    onClick={() => goToSection('home')}
+                    className="font-medium text-[#0F2A22]/80 transition hover:text-[#0D5C46]"
                   >
-                    <Mail className="h-4 w-4 shrink-0" />
-                    <span>Contact Us</span>
-                  </a>
+                    Home
+                  </button>
                 </li>
-              )}
-            </ul>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => goToSection('features')}
+                    className="font-medium text-[#0F2A22]/80 transition hover:text-[#0D5C46]"
+                  >
+                    Features
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => goToSection('faq')}
+                    className="font-medium text-[#0F2A22]/80 transition hover:text-[#0D5C46]"
+                  >
+                    FAQ
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            {/* Legal & Contact */}
+            <div>
+              <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#0D5C46]">
+                Legal &amp; Support
+              </h3>
+              <ul className="mt-3 space-y-2.5 text-sm">
+                <li>
+                  <Link
+                    to="/privacy-policy"
+                    className="font-medium text-[#0F2A22]/80 transition hover:text-[#0D5C46]"
+                  >
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/terms"
+                    className="font-medium text-[#0F2A22]/80 transition hover:text-[#0D5C46]"
+                  >
+                    Terms &amp; Conditions
+                  </Link>
+                </li>
+                {APP_CONFIG.supportEmail && (
+                  <li>
+                    <a
+                      href={`mailto:${APP_CONFIG.supportEmail}`}
+                      className="inline-flex items-center gap-1.5 font-semibold text-[#0D5C46] transition hover:text-[#072E25]"
+                    >
+                      <Mail className="h-3.5 w-3.5 shrink-0" />
+                      <span>Contact Us</span>
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] pt-6 text-xs text-slate-400 sm:flex-row sm:items-center">
+        {/* Bottom bar */}
+        <div className="mt-7 flex flex-col items-center justify-between gap-3 border-t border-[#0D5C46]/10 pt-5 text-center text-xs text-[#0F2A22]/65 md:mt-9 md:flex-row md:text-left">
           <p>© {APP_CONFIG.copyrightYear} {APP_CONFIG.appName}. All Rights Reserved.</p>
-          <p>
-            Official support:{' '}
+
+          {APP_CONFIG.supportEmail && (
             <a
               href={`mailto:${APP_CONFIG.supportEmail}`}
-              className="text-slate-300 underline decoration-white/25 underline-offset-2 transition hover:text-[#FFE799]"
+              className="coinza-glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#0D5C46] transition hover:border-[#D4AF37]/60 hover:text-[#072E25]"
             >
-              {APP_CONFIG.supportEmail}
+              <Mail className="h-3.5 w-3.5 shrink-0 text-[#9A7616]" />
+              <span>{APP_CONFIG.supportEmail}</span>
             </a>
-          </p>
+          )}
         </div>
       </div>
     </footer>

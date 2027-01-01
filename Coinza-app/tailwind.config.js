@@ -15,22 +15,18 @@ export default {
         ],
       },
       colors: {
-        royal: {
-          bg: '#17152B',
-          surface: '#1F1C3A',
-          card: '#242142',
-          elevated: '#2C2850',
-          border: '#3B3568',
+        emerald: {
+          deep: '#0D5C46',
+          mid: '#0B4938',
+          midnight: '#072E25',
         },
         gold: {
-          light: '#FFE799',
-          DEFAULT: '#F5C443',
-          deep: '#C89214',
+          light: '#F7E199',
+          DEFAULT: '#D4AF37',
+          deep: '#9A7616',
         },
-        limeaccent: {
-          light: '#D9F99D',
-          DEFAULT: '#A3E635',
-          deep: '#65A30D',
+        mint: {
+          bg: '#F0FAF6',
         },
       },
     },
