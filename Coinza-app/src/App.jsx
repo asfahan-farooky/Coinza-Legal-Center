@@ -12,7 +12,7 @@ function PageTitleManager() {
 
   useEffect(() => {
     if (pathname === '/') {
-      document.title = 'Coinza — Legal Center | Privacy Policy & Terms'
+      document.title = 'COINZA — Play Games. Complete Tasks. Earn Rewards.'
     }
   }, [pathname])
 

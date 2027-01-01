@@ -7,11 +7,11 @@ export function CoinBadge({ size = 'md', className = '' }) {
 
   return (
     <div
-      className={`relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden border border-[#D4AF37]/60 bg-[#0B0418] shadow-[0_8px_22px_-8px_rgba(212,175,55,0.6)] ${sizes[size] || sizes.md} ${className}`}
+      className={`relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden border border-[#F5C443]/55 bg-[#0B0418] shadow-[0_8px_24px_-8px_rgba(245,196,67,0.55)] ${sizes[size] || sizes.md} ${className}`}
     >
       <img
         src="/coinza-logo.jpg"
-        alt="Coinza logo"
+        alt="COINZA logo"
         className="h-full w-full object-cover"
       />
     </div>

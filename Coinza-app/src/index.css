@@ -7,80 +7,122 @@ html {
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: #0F2A22;
-  background-color: #F0FAF6;
+  color: #F8FAFC;
+  background-color: #17152B;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  overflow-x: hidden;
   background:
-    radial-gradient(60rem 36rem at -8% -4%, rgba(13, 92, 70, 0.11), transparent 60%),
-    radial-gradient(48rem 32rem at 108% 6%, rgba(212, 175, 55, 0.12), transparent 58%),
-    radial-gradient(50rem 40rem at 50% 100%, rgba(13, 92, 70, 0.06), transparent 65%),
-    linear-gradient(180deg, #F0FAF6 0%, #F4F8FB 50%, #F8FAFC 100%);
+    radial-gradient(60rem 36rem at 12% -6%, rgba(124, 58, 237, 0.22), transparent 60%),
+    radial-gradient(46rem 30rem at 92% 4%, rgba(245, 196, 67, 0.14), transparent 56%),
+    radial-gradient(50rem 36rem at 50% 96%, rgba(163, 230, 53, 0.08), transparent 62%),
+    linear-gradient(180deg, #17152B 0%, #141226 48%, #100E1F 100%);
   background-attachment: fixed;
 }
 
-/* Emerald-to-midnight hero glass card */
-.coinza-hero {
-  background:
-    radial-gradient(34rem 18rem at 88% 12%, rgba(212, 175, 55, 0.2), transparent 62%),
-    radial-gradient(28rem 16rem at 10% 100%, rgba(16, 185, 129, 0.18), transparent 60%),
-    linear-gradient(135deg, #0D5C46 0%, #0B4938 52%, #072E25 100%);
-  border: 1px solid rgba(212, 175, 55, 0.58);
-  box-shadow:
-    0 20px 45px -20px rgba(7, 46, 37, 0.48),
-    inset 0 1px 0 rgba(247, 225, 153, 0.28);
-}
-
-/* Subtle glass frosted card */
-.coinza-card {
-  background: rgba(255, 255, 255, 0.88);
+/* Primary glass card for dark royal-purple theme */
+.coinza-surface {
+  background: linear-gradient(160deg, rgba(40, 36, 72, 0.78) 0%, rgba(27, 24, 52, 0.88) 100%);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(13, 92, 70, 0.12);
+  border: 1px solid rgba(167, 139, 250, 0.18);
   box-shadow:
-    0 1px 2px rgba(7, 46, 37, 0.04),
-    0 12px 28px -18px rgba(7, 46, 37, 0.18);
+    0 18px 40px -24px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-.coinza-card-hover {
+.coinza-surface-hover {
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 220ms ease,
     box-shadow 220ms ease;
 }
 
-.coinza-card-hover:hover {
-  transform: translateY(-2px);
-  border-color: rgba(212, 175, 55, 0.55);
+.coinza-surface-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 196, 67, 0.48);
   box-shadow:
-    0 4px 10px rgba(7, 46, 37, 0.06),
-    0 20px 38px -18px rgba(7, 46, 37, 0.24);
+    0 22px 46px -22px rgba(0, 0, 0, 0.72),
+    0 0 28px -12px rgba(245, 196, 67, 0.25);
 }
 
-/* Embossed gold coin badge */
-.coinza-coin {
-  background: radial-gradient(circle at 30% 28%, #FCEBA8 0%, #E7C34E 38%, #D4AF37 68%, #9A7616 100%);
-  border: 1.5px solid rgba(255, 246, 204, 0.75);
+/* Metallic gold primary CTA button */
+.coinza-btn-gold {
+  background: linear-gradient(135deg, #FFE484 0%, #F5C443 45%, #D99B16 100%);
+  color: #17152B;
   box-shadow:
-    0 6px 18px -6px rgba(212, 175, 55, 0.65),
-    inset 0 2px 3px rgba(255, 252, 232, 0.75),
-    inset 0 -3px 5px rgba(108, 76, 8, 0.45);
+    0 10px 26px -10px rgba(245, 196, 67, 0.6),
+    inset 0 1px 0 rgba(255, 252, 230, 0.75);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
 }
 
-/* Subtle emerald inline code badge */
+.coinza-btn-gold:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 32px -10px rgba(245, 196, 67, 0.72),
+    inset 0 1px 0 rgba(255, 252, 230, 0.85);
+}
+
+.coinza-btn-gold:active {
+  transform: translateY(0);
+}
+
+/* Legal document hero card */
+.coinza-hero {
+  background:
+    radial-gradient(34rem 18rem at 88% 12%, rgba(245, 196, 67, 0.22), transparent 62%),
+    radial-gradient(28rem 16rem at 8% 100%, rgba(163, 230, 53, 0.14), transparent 60%),
+    linear-gradient(135deg, #282252 0%, #1F1B40 52%, #15122B 100%);
+  border: 1px solid rgba(245, 196, 67, 0.45);
+  box-shadow:
+    0 24px 50px -22px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 231, 153, 0.22);
+}
+
+/* Glass card used by legal pages */
+.coinza-card {
+  background: linear-gradient(160deg, rgba(36, 33, 66, 0.86) 0%, rgba(26, 23, 49, 0.92) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  box-shadow:
+    0 12px 30px -18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Subtle metallic inline code badge for legal pages */
 .coinza-code {
   display: inline-block;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.84em;
   font-weight: 500;
-  color: #0B4938;
-  background-color: rgba(13, 92, 70, 0.07);
-  border: 1px solid rgba(13, 92, 70, 0.14);
+  color: #FFE799;
+  background-color: rgba(245, 196, 67, 0.12);
+  border: 1px solid rgba(245, 196, 67, 0.28);
   border-radius: 0.375rem;
   padding: 0.08rem 0.38rem;
   word-break: break-word;
+}
+
+/* Metallic gold text gradient */
+.coinza-text-gold {
+  background: linear-gradient(135deg, #FFF1B8 0%, #F5C443 52%, #D99B16 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Phone mockup bezel */
+.coinza-phone {
+  background: linear-gradient(160deg, #2B2752 0%, #141226 60%, #0D0B1B 100%);
+  border: 2px solid rgba(245, 196, 67, 0.35);
+  box-shadow:
+    0 30px 60px -22px rgba(0, 0, 0, 0.8),
+    0 0 40px -18px rgba(124, 58, 237, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 /* Offset for anchor links under sticky navbar */
@@ -88,9 +130,29 @@ section[id] {
   scroll-margin-top: 5.5rem;
 }
 
+@keyframes coinza-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.coinza-float {
+  animation: coinza-float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coinza-float {
+    animation: none;
+  }
+}
+
 @media print {
   body {
     background: #FFFFFF !important;
+    color: #111827 !important;
   }
   .no-print {
     display: none !important;

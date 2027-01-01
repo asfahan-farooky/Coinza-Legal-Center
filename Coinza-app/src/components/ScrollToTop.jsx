@@ -8,7 +8,9 @@ export function ScrollToTop() {
     if (hash) {
       const target = document.getElementById(hash.slice(1))
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth' })
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: 'smooth' })
+        }, 40)
         return
       }
     }

@@ -15,10 +15,10 @@ export function LegalDocumentPage({ doc, relatedLink }) {
       <div className="no-print mb-4 flex items-center justify-between gap-4">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-sm font-semibold text-[#0D5C46] transition hover:bg-[#0D5C46]/[0.08]"
+          className="inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-sm font-semibold text-[#FFE799] transition hover:bg-white/[0.07]"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>All Legal Docs</span>
+          <span>Back to Home</span>
         </Link>
       </div>
 
@@ -42,19 +42,19 @@ export function LegalDocumentPage({ doc, relatedLink }) {
           {relatedLink && (
             <div className="no-print coinza-card mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center sm:p-6">
               <div className="flex items-center gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/40 bg-gradient-to-br from-[#0D5C46] to-[#072E25] text-[#F7E199]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#F5C443]/40 bg-[#F5C443]/15 text-[#FFE799]">
                   <FileText className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#0D5C46]">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#F5C443]">
                     Related Document
                   </p>
-                  <p className="text-base font-bold text-[#072E25]">{relatedLink.label}</p>
+                  <p className="text-base font-bold text-white">{relatedLink.label}</p>
                 </div>
               </div>
               <Link
                 to={relatedLink.to}
-                className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#0D5C46] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0B4938]"
+                className="coinza-btn-gold inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold"
               >
                 <span>View Document</span>
                 <ArrowRight className="h-4 w-4" />

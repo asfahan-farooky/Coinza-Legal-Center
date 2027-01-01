@@ -44,12 +44,12 @@ export function TableOfContents({ sections }) {
           aria-expanded={mobileOpen}
           className="flex w-full items-center justify-between px-4 py-3.5 text-left"
         >
-          <span className="inline-flex items-center gap-2 text-sm font-bold text-[#072E25]">
-            <List className="h-4 w-4 text-[#0D5C46]" />
+          <span className="inline-flex items-center gap-2 text-sm font-bold text-white">
+            <List className="h-4 w-4 text-[#F5C443]" />
             <span>Table of Contents</span>
           </span>
           <ChevronDown
-            className={`h-4 w-4 text-[#0D5C46] transition-transform duration-200 ${
+            className={`h-4 w-4 text-[#F5C443] transition-transform duration-200 ${
               mobileOpen ? 'rotate-180' : ''
             }`}
           />
@@ -58,7 +58,7 @@ export function TableOfContents({ sections }) {
         {mobileOpen && (
           <nav
             aria-label="Table of contents"
-            className="border-t border-[#0D5C46]/10 px-2 py-2"
+            className="border-t border-white/[0.08] px-2 py-2"
           >
             <ul className="space-y-0.5">
               {sections.map((section) => {
@@ -70,11 +70,11 @@ export function TableOfContents({ sections }) {
                       onClick={() => handleClick(section.id)}
                       className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition ${
                         isActive
-                          ? 'bg-[#0D5C46]/10 font-semibold text-[#0D5C46]'
-                          : 'text-[#0F2A22]/75 hover:bg-[#0D5C46]/5 hover:text-[#072E25]'
+                          ? 'bg-[#F5C443]/15 font-semibold text-[#FFE799]'
+                          : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
                       }`}
                     >
-                      <span className="text-xs font-bold tabular-nums text-[#B88E1E]">
+                      <span className="text-xs font-bold tabular-nums text-[#F5C443]">
                         {section.number}
                       </span>
                       <span className="truncate">{section.title}</span>
@@ -89,9 +89,9 @@ export function TableOfContents({ sections }) {
 
       {/* Desktop sticky TOC */}
       <div className="coinza-card hidden rounded-2xl p-5 lg:block">
-        <div className="mb-3.5 flex items-center gap-2 border-b border-[#0D5C46]/10 pb-3">
-          <List className="h-4 w-4 text-[#0D5C46]" />
-          <h2 className="text-xs font-bold uppercase tracking-wider text-[#072E25]">
+        <div className="mb-3.5 flex items-center gap-2 border-b border-white/[0.08] pb-3">
+          <List className="h-4 w-4 text-[#F5C443]" />
+          <h2 className="text-xs font-bold uppercase tracking-wider text-[#FFE799]">
             On This Page
           </h2>
         </div>
@@ -107,15 +107,15 @@ export function TableOfContents({ sections }) {
                     onClick={() => handleClick(section.id)}
                     className={`group flex items-start gap-2.5 rounded-xl px-2.5 py-2 text-[13px] leading-snug transition-all ${
                       isActive
-                        ? 'bg-[#0D5C46]/10 font-semibold text-[#072E25] ring-1 ring-[#0D5C46]/15'
-                        : 'text-[#0F2A22]/70 hover:bg-[#0D5C46]/5 hover:text-[#072E25]'
+                        ? 'bg-[#F5C443]/15 font-semibold text-white ring-1 ring-[#F5C443]/30'
+                        : 'text-slate-300/85 hover:bg-white/[0.06] hover:text-white'
                     }`}
                   >
                     <span
                       className={`mt-0.5 text-[11px] font-bold tabular-nums ${
                         isActive
-                          ? 'text-[#0D5C46]'
-                          : 'text-[#B88E1E]/85 group-hover:text-[#0D5C46]'
+                          ? 'text-[#FFE799]'
+                          : 'text-[#F5C443]/75 group-hover:text-[#FFE799]'
                       }`}
                     >
                       {section.number}
